@@ -1,0 +1,285 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\usepackage{caption}
+\geometry{margin=1in}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{pgfgantt}
+\usepackage{url}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+}
+\usepackage{cite}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{setspace}
+\onehalfspacing
+
+% Table of contents depth setting (moved to preamble)
+\setcounter{tocdepth}{3}
+
+\begin{document}
+
+% ==================== TITLE PAGE ====================
+\begin{titlepage}
+    \centering
+     % Logo at the top
+    \includegraphics[width=0.25\textwidth]{Hu.jpg}\\[0.5cm]
+
+    \vspace*{1cm}
+
+    {\Large \textbf{Hawassa University}}\\[0.3cm]
+    {\large Institute of Technology}\\[0.3cm]
+    {\large School of Informatics}\\[0.3cm]
+    {\large Department of Computer Science}\\[1.5cm]
+
+    {\large \textbf{Course Name: Research Methods in Computer Science}}\\[1.5cm]
+
+    {\large \textbf{Individual Assignment}}\\[2cm]
+
+    {\Large \textbf{Comparative Evaluation of Monolithic, Microservices, and Serverless Architectures on Scalability and Maintainability in Cloud-Based Systems}}\\[1cm]
+
+    \vfill
+
+    \begin{flushleft}
+    \textbf{Name:} Abraham \\
+    \textbf{ID:} 1156/16 \\
+    \textbf{Academic Year:} 2018/2026 \\
+    \textbf{Semester:} II \\
+    \textbf{Summited to:} Berhane\\
+        {\large May 1}
+    \end{flushleft}
+
+    \vspace{1cm}
+\end{titlepage}
+
+% ==================== TABLE OF CONTENTS ====================
+\tableofcontents
+\newpage
+\section{The Logical Foundation}
+
+\subsection{Introduction}
+
+The study titled "Comparative Evaluation of Microservices and Monolithic Architectures on Scalability and Maintainability in Cloud-Based Systems" focuses on analyzing how different architectural styles influence the performance of modern cloud applications. As cloud computing continues to support large-scale and dynamic systems, the choice between monolithic and microservices architectures has become a critical design decision. Monolithic architecture offers simplicity and centralized management, whereas microservices architecture provides flexibility, independent deployment, and improved scalability. However, each approach presents unique challenges in terms of system maintenance and performance under increasing workloads. This research aims to systematically compare these two architectures using consistent evaluation metrics to determine their effectiveness in achieving scalable and maintainable cloud-based solutions.
+
+\subsection{Title}
+Comparative Evaluation of Microservices and Monolithic Architectures on Scalability and Maintainability in Cloud-Based Systems
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{Architecture.png}
+\caption{System Architecture Comparison of Monolithic, Microservices, and Serverless Deployments}
+\label{fig:architecture}
+\end{figure}
+\subsection{Problem Statement}
+
+\textbf{Ideal:} Modern cloud systems require architecture styles that ensure scalability, maintainability, fault tolerance, and independent deployment. Microservices offer modularity and distribution, while monolithic systems provide simplicity and efficiency.
+
+\textbf{Reality:} Most cloud applications still use rigid monolithic or poorly implemented microservices architectures, resulting in tight coupling, complex dependencies, deployment difficulties, and inconsistent scaling.
+
+\textbf{Consequence:} Organizations face reduced scalability under demand, higher maintenance complexity, longer deployment cycles, and increased debugging costs, limiting cloud system evolution and operational agility.
+\subsection{Objectives}
+
+\textbf{General Objective:} To compare the impact of microservices and monolithic architectures on the scalability and maintainability of cloud-based systems.
+
+\textbf{Specific SMART Objectives:}
+\begin{enumerate}
+    \item To identify the key structural differences between microservices and monolithic architectures within cloud-based environments by the end of Week 2 of the project.
+    \item To evaluate the scalability performance of both architectures based on workload handling, elasticity, and system distribution using Apache JMeter under three load levels (low, medium, high) by Week 6.
+    \item To quantify maintainability differences using the Maintainability Index (MI) metric derived from code complexity analysis by Week 8.
+\end{enumerate}
+
+\section{Literature Synthesis \& State of the Art (SOTA)}
+
+\subsection{Five Peer-Reviewed Sources (2022–2026)}
+\begin{enumerate}
+    \item Vale et al. (2022). Designing Microservice Systems Using Patterns: An Empirical Study on Quality Trade-Offs. IEEE/ACM. \label{ref:vale2022}
+    \item Oyeniran et al. (2024). Microservices architecture in cloud-native applications: Design patterns and scalability. ScienceDirect / Computer Science \& IT Research Journal. \label{ref:oyeniran2024}
+    \item Systems \& Software (2025). Assessment of performance and scalability in microservice architectures. Journal of Systems and Software – ScienceDirect. \label{ref:systems2025}
+    \item Alam et al. (2022). An Architectural Approach to Creating a Cloud Application for Developing Microservices. arXiv. \label{ref:alam2022}
+    \item Karanam et al. (2026). Microservice Architecture Patterns for Scalable Machine Learning Systems. arXiv. \label{ref:karanam2026}
+\end{enumerate}
+\subsection{Synthesis Matrix}
+
+\noindent
+\begin{minipage}{\textwidth}
+\centering
+\captionof{table}{Synthesis Matrix of Reviewed Literature}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|p{2.2cm}|p{2cm}|p{2.5cm}|p{2.2cm}|p{2.5cm}|}
+\hline
+\textbf{Author / Study} & \textbf{Method} & \textbf{Dataset / System} & \textbf{Performance Metric} & \textbf{Limitation} \\
+\hline
+Vale et al. (2022) & Empirical interviews + pattern analysis & Industry microservice systems & Maintainability, scalability perception & Limited number of expert interviews \\
+\hline
+Oyeniran et al. (2024) & Analytical + conceptual study & Cloud-native applications & Scalability, modularity & Lacks real large-scale benchmarking \\
+\hline
+Systems \& Software (2025) & Systematic Literature Review & 801 studies (29 selected) & Performance \& scalability metrics & Lack of comparable evaluation models \\
+\hline
+Alam et al. (2022) & Architectural design study & Cloud microservice applications & Deployment efficiency, flexibility & No quantitative performance testing \\
+\hline
+Karanam et al. (2026) & Simulation-based study & ML cloud systems & Latency, scalability improvement & Focus only on ML domain systems \\
+\hline
+\end{tabular}
+}
+\end{minipage}
+
+\subsection{300-Word Synthesis (Gap Justification)}
+Recent research consistently shows that software architecture patterns, especially microservices and monolithic architectures, strongly influence scalability and maintainability of cloud-based systems. \cite{vale2022} highlight that microservices improve modularity and agility but introduce trade-offs in complexity and system coordination. Their empirical study reveals that while microservices enable independent deployment and team autonomy, they also increase network latency and require sophisticated service discovery mechanisms. \cite{oyeniran2024} emphasize that microservices enhance scalability through independent deployment, yet require careful design of communication mechanisms such as API gateways, message brokers, and circuit breakers to prevent cascading failures.
+
+A systematic review by \cite{systems2025} reveals that although many studies investigate performance and scalability, a standardized comparison framework between architectural styles remains absent. The review analyzed 801 studies and found that most research focuses on either monolithic or microservices in isolation, without direct side-by-side comparisons under identical conditions. Key performance metrics such as response time, throughput, and resource utilization are often measured differently across studies, making meaningful comparisons impossible.
+
+\cite{alam2022} show growing adoption of microservices in cloud-native systems but provide no quantitative evidence comparing performance against well-structured monolithic applications. Their architectural study focuses primarily on deployment flexibility and development agility, leaving scalability and maintainability claims unverified through empirical testing. \cite{karanam2026} demonstrate scalability improvements using microservices in machine learning cloud systems, but their findings are limited to ML-specific workloads such as model training and inference. This domain-specific focus reduces generalizability to general-purpose cloud applications like e-commerce, social media, or financial systems.
+
+From the reviewed literature, a clear research gap emerges: insufficient direct comparative evaluation of monolithic versus microservice architectures under unified metrics for scalability and maintainability in general cloud-based systems. Most studies either focus on conceptual benefits, isolated case studies, or domain-specific systems. Therefore, this research fills the gap by providing a structured comparative analysis of both architectures using consistent evaluation criteria, enabling more practical decision-making for system designers in cloud environments.
+
+\section{Technical Methodology \& Experimental Design}
+
+\subsection{System Architecture (High-Level Description)}
+
+The proposed system consists of two independent implementations: a monolithic architecture and a microservices architecture, deployed under identical conditions for fair comparison.
+
+\begin{itemize}
+    \item \textbf{Client Layer:} Sends identical HTTP requests to both architectures to simulate real user interactions.
+    \item \textbf{Monolithic System:} A single unified application where all components (authentication, business logic, and data access) are tightly integrated into one deployable unit.
+    \item \textbf{Microservices System:} The application is decomposed into independent services such as authentication service, processing service, and data service, communicating via REST APIs.
+    \item \textbf{Load Generator:} Simulates different levels of user traffic (low, medium, high concurrency) to test system performance under stress.
+    \item \textbf{Database Layer:} Both architectures use equivalent database configurations to ensure fairness in comparison.
+    \item \textbf{Monitoring Layer:} Collects performance metrics such as latency, throughput, CPU usage, and memory consumption.
+\end{itemize}
+
+This architecture ensures a controlled environment for direct comparison of both software design approaches.
+
+\subsection{Tool Justification}
+
+\begin{itemize}
+    \item \textbf{Docker:} Ensures consistent deployment environments for both architectures by containerizing applications.
+    \item \textbf{Kubernetes:} Used for orchestration of microservices, enabling auto-scaling, load balancing, and service discovery.
+    \item \textbf{Spring Boot / Node.js:} Chosen for backend development due to their strong support for building scalable RESTful APIs.
+    \item \textbf{Apache JMeter:} Used for simulating concurrent users and generating controlled workload scenarios for performance testing.
+    \item \textbf{Prometheus \& Grafana:} Used for real-time monitoring and visualization of system performance metrics.
+\end{itemize}
+
+These tools are selected because they are widely used in industry-grade cloud-native systems and support reliable performance evaluation.
+
+\subsection{Data Strategy}
+
+\textbf{Dataset Sources:}
+\begin{itemize}
+    \item Kaggle Cloud Computing Performance Datasets
+    \item Alibaba Cluster Trace Dataset (real-world cloud workload data)
+    \item UCI Machine Learning Repository (system performance datasets)
+\end{itemize}
+
+\textbf{Pre-processing Steps:}
+\begin{enumerate}
+    \item Cleaning missing, duplicate, and inconsistent records
+    \item Normalizing performance features such as latency and CPU usage
+    \item Extracting key features (response time, throughput, memory usage, request rate)
+    \item Converting workload data into time-series format for simulation
+    \item Splitting dataset into 70\% training and 30\% testing sets
+\end{enumerate}
+
+\subsection{Evaluation Metrics}
+
+The system performance will be evaluated using the following mathematical metrics:
+
+\begin{align}
+\text{Response Time (RT)} &: \quad RT = \frac{\sum \text{response times}}{N} \\
+\text{Throughput (TP)} &: \quad TP = \frac{\text{Total number of requests}}{\text{Total execution time}} \\
+\text{Latency (L)} &: \quad L = \text{Time difference between request sent and response received} \\
+\text{Scalability Efficiency (SE)} &: \quad SE = \frac{\text{Performance under increased load}}{\text{Performance under baseline load}} \\
+\text{CPU Utilization (CU)} &: \quad CU = \frac{\text{CPU time used}}{\text{Total CPU time}} \times 100\% \\
+\text{Memory Usage (MU)} &: \quad MU = \text{Total memory consumed during execution} \\
+\text{Maintainability Index (MI)} &: \quad MI = f(\text{code complexity, cyclomatic complexity, maintainability factors})
+\end{align}
+
+\section{Project Management \& Ethics}
+
+\subsection{Timeline (Gantt Chart)}
+
+The project is planned across 16 weeks (February – May 2026) covering all phases from Literature Review to Final Report Submission.
+
+\begin{figure}[h]
+\centering
+\resizebox{0.95\textwidth}{!}{%
+\begin{ganttchart}[
+    hgrid=true,
+    vgrid=true,
+    x unit=0.55cm,
+    y unit chart=0.6cm,
+    bar/.append style={fill=gray!50},
+    bar height=0.6,
+    group/.append style={fill=black!30},
+    milestone/.append style={fill=red!50},
+    title/.append style={fill=gray!20}
+]{1}{16}
+\gantttitle{Feb 2026}{4}
+\gantttitle{Mar 2026}{4}
+\gantttitle{Apr 2026}{4}
+\gantttitle{May 2026}{4} \\
+\gantttitle{W1-2}{2}
+\gantttitle{W3-4}{2}
+\gantttitle{W5-6}{2}
+\gantttitle{W7-8}{2}
+\gantttitle{W9-10}{2}
+\gantttitle{W11-12}{2}
+\gantttitle{W13-14}{2}
+\gantttitle{W15-16}{2} \\
+\ganttbar[bar/.append style={fill=blue!40}]{Literature Review}{1}{3} \\
+\ganttbar[bar/.append style={fill=cyan!40}]{Problem Definition \& Proposal}{2}{5} \\
+\ganttmilestone[milestone/.append style={fill=orange!70}]{Proposal Submission}{5} \\
+\ganttbar[bar/.append style={fill=green!40}]{System Design \& Methodology}{5}{8} \\
+\ganttbar[bar/.append style={fill=yellow!50}]{Data Collection \& Setup}{6}{9} \\
+\ganttbar[bar/.append style={fill=purple!40}]{Implementation \& Simulation}{8}{12} \\
+\ganttbar[bar/.append style={fill=red!40}]{Evaluation \& Analysis}{11}{14} \\
+\ganttbar[bar/.append style={fill=orange!40}]{Final Writing \& Report}{13}{16} \\
+\ganttmilestone[milestone/.append style={fill=red!70}]{Final Submission}{16}
+\end{ganttchart}
+}
+\caption{Project Timeline Gantt Chart (16 Weeks)}
+\end{figure}
+\newpage
+\noindent \textbf{Phase Details:}
+
+\begin{itemize}
+    \item \textbf{Week 1-3:} Literature Review (20+ papers)
+    \item \textbf{Week 2-5:} Problem Definition \& Proposal
+    \item \textbf{Week 5-8:} System Design \& Methodology
+    \item \textbf{Week 6-9:} Data Collection \& Setup (Docker, K8s, AWS)
+    \item \textbf{Week 8-12:} Implementation \& Load Testing (JMeter)
+    \item \textbf{Week 11-14:} Evaluation \& Analysis (RT, TP, SE, CU, MU, CSO, MI)
+    \item \textbf{Week 13-16:} Final Writing \& Submission
+\end{itemize}
+\subsection{Ethics Considerations}
+
+\textbf{Data Privacy (GDPR Compliance):}
+Publicly available datasets (Kaggle, Alibaba Cluster Trace) are used exclusively. No personal or identifiable user data is collected or stored. All data remains anonymized, aligning with GDPR data minimization and privacy protection principles.
+
+\textbf{Bias in Evaluation Model:}
+To ensure fair comparison, both architectures undergo identical workloads using the same dataset and simulation conditions. Standardized metrics eliminate evaluation bias.
+
+\textbf{Environmental Impact:}
+Simulations are optimized to minimize CPU usage and energy consumption. Lightweight containers and limited workload levels reduce the environmental footprint.
+\section{Version Control \& Documentation}
+
+\subsection{Repository}
+The project is version-controlled using Git and hosted on GitHub. All source code, LaTeX files, and documentation are available at:
+
+\url{https://github.com/akt489/Research-Methods}
+
+\subsection{BibTeX}
+All references are managed using BibTeX. The \texttt{Reference.bib} file contains all cited sources, and no manual bibliography is used.
+\newpage
+\section{References}
+
+\bibliographystyle{ieeetr}
+\bibliography{Reference}
+
+\end{document}
